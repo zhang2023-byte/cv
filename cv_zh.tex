@@ -4,8 +4,8 @@
 
 % Cross-platform CJK fonts (Noto CJK on Linux CI, Songti/Heiti on macOS, Fandol fallback)
 \IfFontExistsTF{Noto Serif CJK SC}{
-  \setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Sans CJK SC Bold},AutoFakeSlant=0.16]
-  \setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+  \setCJKmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.16]
+  \setCJKsansfont{Noto Sans CJK SC}
 }{
   \IfFontExistsTF{Songti SC}{
     \IfFontExistsTF{Heiti SC}{
