@@ -30,7 +30,6 @@ jobs:
             texlive-lang-chinese \
             texlive-fonts-extra \
             texlive-latex-extra \
-            texlive-pictures \
             texlive-science \
             fonts-noto-cjk \
             fontconfig
