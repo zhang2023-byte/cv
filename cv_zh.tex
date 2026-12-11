@@ -1,0 +1,129 @@
+\documentclass[10pt]{article}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{cvstyle}
+
+% Cross-platform CJK font selection:
+% 1. Noto Serif CJK SC (Ubuntu / GitHub Actions with fonts-noto-cjk)
+% 2. Songti SC (macOS native TrueType/OpenType with true Bold)
+% 3. FandolSong (TeX Live universal fallback)
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=0.18]
+  \setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+}{
+  \IfFontExistsTF{Songti SC}{
+    \setCJKmainfont{Songti SC}[BoldFont={Songti SC Bold},AutoFakeSlant=0.18]
+    \IfFontExistsTF{PingFang SC}{\setCJKsansfont{PingFang SC}}{}
+  }{
+    \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,AutoFakeSlant=0.18]
+    \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  }
+}
+
+\hypersetup{
+  pdftitle={张健 - 个人简历 (CV)},
+  pdfauthor={张健 (Jian Zhang)}
+}
+
+\begin{document}
+\linespread{1.07}\selectfont
+
+\cvheader
+  {张\hspace{0.35em}健\hspace{0.5em}{\Large\normalfont Jian Zhang}}
+  {中国科学院大学 天文与空间科学学院 $\cdot$ 天体物理专业 博士研究生（直博，预计 2028 年毕业）}
+  {%
+    \faMapMarker*\ 北京%
+    \cvsep
+    \href{mailto:zhangjian191@mails.ucas.ac.cn}{\faEnvelope\ zhangjian191@mails.ucas.ac.cn}%
+    \cvsep
+    \href{https://orcid.org/0009-0004-5523-7395}{\faOrcid\ 0009-0004-5523-7395}%
+    \cvsep
+    \href{https://github.com/zhang2023-byte/stella-hvs}{\faGithub\ github.com/zhang2023-byte/stella-hvs}%
+  }
+
+% ==================== 个人简介 ====================
+\section*{个人简介}
+{\small
+聚焦\textbf{银河系结构与演化}、\textbf{恒星动力学}及 \textbf{AI / Agent for Science} 在大规模天文巡天体系中的应用。以第一作者在 \textit{ApJ}、\textit{A\&A} 发表论文 2 篇，第二作者合作成果投稿 \textit{Nature Machine Intelligence}（在审）；发起 \textbf{Stella} 智能体项目并建成领域最大高速星数据库，具备从科学问题定义到复杂系统工程落地的完整闭环能力：
+\begin{itemize}[topsep=0.18em,itemsep=0.1em]
+  \item \textbf{\textcolor{PrimaryNavy}{神经与生成式动力学反演}}\hspace{0.3em}---\hspace{0.3em}神经网络与双向条件流匹配（Bi-CFM）驱动的星流剥离历史重构与百万体混沌逆问题求解。
+  \item \textbf{\textcolor{PrimaryNavy}{多巡天高速星动力学}}\hspace{0.3em}---\hspace{0.3em}联合 Gaia、DESI、LAMOST 多源巡天数据，建立严格的高速星动力学起源检验体系。
+  \item \textbf{\textcolor{PrimaryNavy}{科研智能体基础设施}}\hspace{0.3em}---\hspace{0.3em}自动化文献监控、工具调用抽取与评测审核闭环，重塑特殊恒星数据库维护范式。
+\end{itemize}
+}
+
+% ==================== 教育背景 ====================
+\section*{教育背景}
+\cvedu
+  {中国科学院大学（UCAS）$\cdot$ 天文与空间科学学院}{北京}
+  {天体物理专业 $\cdot$ 博士研究生（直博，预计 2028 年毕业）}{2023.09 -- 至今}
+\vspace{0.24em}
+\cvedu
+  {中国科学院大学（UCAS）$\cdot$ 物理科学学院}{北京}
+  {物理学专业 $\cdot$ 理学学士}{2019.09 -- 2023.06}
+
+% ==================== 代表性论文 ====================
+\section*{代表性论文}
+
+\cvpub
+  {Reconstructing the Stripping History of the Sagittarius Stream with Neural Networks}
+  {\textit{The Astrophysical Journal (ApJ)}, 1003, 101 (2026) $\cdot$ \textbf{Zhang, J.}（第一作者）, Du, C.}
+  {提出基于神经网络从恒星相空间坐标直接反演人马座星流（Sagittarius Stream）剥离时间的新方法，完成从动力学数值模拟到真实观测样本的领域迁移建模。}
+  {核心成果}
+  {定量测得人马座星流金属丰度—剥离时间梯度，并\textbf{首次}为多个成协球状星团给出剥离时间反演结果。}
+
+\vspace{0.24em}
+
+\cvpub
+  {Revisiting Candidate High-Velocity Stars Associated with the Sagittarius Dwarf Spheroidal Galaxy}
+  {\textit{Astronomy \& Astrophysics (A\&A)}, 708, A39 (2026) $\cdot$ \textbf{Zhang, J.}（第一作者）, Du, C., Deng, M., Liu, H., \& Li, Z.}
+  {联合 \textbf{Gaia}、\textbf{DESI}、\textbf{LAMOST} 三大巡天天体测量与光谱数据，对候选与人马座矮椭球星系成协的高速星样本开展系统的轨道回溯与起源机制检验。}
+  {核心成果}
+  {甄别并剔除既往样本中的非成协干扰源，建立了更严格的高速星多维相空间起源判定标准。}
+
+\vspace{0.24em}
+
+\cvpub
+  {Solving Inverse Problems of Chaotic Systems with Bidirectional Conditional Flow Matching}
+  {\textit{Nature Machine Intelligence}（在审 / Under Review） $\cdot$ \textbf{第二作者}（与西湖大学、中国科学院数学与系统科学研究院等合作）}
+  {面向混沌动力系统逆问题的双向条件流匹配（Bi-CFM）生成式求解框架；负责球状星团章节的天体物理背景建模、动力学模拟数据生成与论文核心章节撰写。}
+  {方法创新}
+  {针对球状星团\textbf{百万颗恒星}的超高维相空间数据，提出以速度弥散轮廓与表面亮度轮廓作为物理摘要输入 Bi-CFM，大幅降低生成式训练成本。}
+
+% ==================== 项目经历 ====================
+\section*{开源项目与科研基础设施}
+
+\cvproject
+  {Stella\hspace{0.3em}---\hspace{0.3em}Agent for Science 特殊恒星数据库与研究基础设施}
+  {\href{https://github.com/zhang2023-byte/stella-hvs}{\faGithub\ zhang2023-byte/stella-hvs}}
+  {发起人 \& 核心开发者}
+{\small
+\begin{itemize}[topsep=0.22em,itemsep=0.18em]
+  \item \textbf{自动化文献监控 Agent}：独立设计并实现基于 LLM 与 Tool Calling 的文献监控流水线，自动判定新发表论文中的高速星样本、抽取结构化天体物理参数并入库，替代领域长期依赖人工阅读且停滞多年的维护方式。
+  \item \textbf{端到端智能体工程落地}：从 0 到 1 完成系统架构、\textbf{评测集构建与人工审核兜底机制}；深入实践工具调用、上下文管理、记忆与安全边界控制；推动课题组立项并向 AI for Science 方向拓展。
+\end{itemize}
+}
+\begin{cvhighlight}[PrimaryNavy]
+  \small \textbf{\textcolor{PrimaryNavy}{项目成效}}\hspace{0.45em}系统收录 2018 年至今约 \textbf{500 颗}高速星样本，将领域最大高速星数据库规模\textbf{翻倍}。
+\end{cvhighlight}
+
+% ==================== AI 能力与技能 ====================
+\section*{AI 工程能力与技术栈}
+{\small
+\begin{itemize}[topsep=0.2em,itemsep=0.22em]
+  \item \textbf{AI 工程方法论与科研建模}：形成“需求拆解—复杂度控制—理解保持—测试兜底”的大模型辅助开发方法论（落地于 \textit{Stella} 系统与科研社区协作平台）；具备神经网络回归、模拟到观测领域迁移（发表于 \textit{ApJ}）及条件流匹配建模经验。
+  \item \textbf{深度学习与智能体架构}：系统研习《动手学深度学习》（\texttt{d2l.ai}）与 Datawhale \textit{Hello-Agents} 课程，通过从零搭建 Agent 框架深入掌握 \textbf{ReAct}、\textbf{Plan-and-Solve}、\textbf{Reflection} 等经典范式。
+  \item \textbf{工具链与巡天数据}：Python $\cdot$ PyTorch $\cdot$ LLM Agent（OpenAI SDK, Tool Calling, MCP, RAG）$\cdot$ Astropy $\cdot$ Git $\cdot$ Linux；大规模天文巡天数据处理（\textbf{Gaia}、\textbf{LAMOST}、\textbf{DESI}、\textbf{SDSS/APOGEE}）。
+\end{itemize}
+}
+
+% ==================== 荣誉奖项与学术社区 ====================
+\section*{荣誉奖项与学术社区}
+{\small
+\begin{itemize}[topsep=0.2em,itemsep=0.18em]
+  \item \textbf{2025 年企鹅科普视频大赛入围奖}（团队负责人） \hfill {\color{TextMuted}2025}
+  \item \textbf{中国科学院大学“三好学生”}、\textbf{“优秀共青团员”} \hfill {\color{TextMuted}中国科学院大学}
+  \item \textbf{他山学科交叉创新协会骨干成员}\hspace{0.3em}---\hspace{0.3em}组织多场跨学科学术交叉沙龙，并主讲 AI 科研入门与智能体开发经验分享
+\end{itemize}
+}
+
+\end{document}

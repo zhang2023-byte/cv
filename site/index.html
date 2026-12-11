@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>张健 · Jian Zhang — Curriculum Vitae</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-hover: #142847;
+      --teal: #0f766e;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --border: #dde3ec;
+      --text: #1f2937;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .brand span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #eef2f7;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.36rem 0.78rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+    .btn-outline {
+      color: var(--navy);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+    }
+    .btn-primary:hover {
+      background: var(--navy-hover);
+    }
+    main {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .brand span { display: none; }
+      header { padding: 0.55rem 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>张健 · Jian Zhang</h1>
+      <span>Astrophysics &amp; AI for Science · UCAS</span>
+    </div>
+    <div class="controls">
+      <div class="lang-switch" role="tablist" aria-label="CV Language">
+        <button id="btn-zh" class="lang-btn active" type="button" onclick="setLang('zh')">中文简历</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">English CV</button>
+      </div>
+      <a id="raw-link" class="btn btn-outline" href="./cv_zh.pdf" target="_blank" rel="noopener">PDF 直链 ↗</a>
+      <a id="dl-link" class="btn btn-primary" href="./Jian_Zhang_CV_ZH.pdf" download="Jian_Zhang_CV_ZH.pdf">下载 PDF</a>
+    </div>
+  </header>
+  <main>
+    <iframe id="pdf-frame" src="./cv_zh.pdf" title="Curriculum Vitae PDF Preview"></iframe>
+  </main>
+
+  <script>
+    const CONFIG = {
+      zh: {
+        preview: './cv_zh.pdf',
+        downloadUrl: './Jian_Zhang_CV_ZH.pdf',
+        downloadName: 'Jian_Zhang_CV_ZH.pdf',
+        rawLabel: 'PDF 直链 ↗',
+        dlLabel: '下载 PDF'
+      },
+      en: {
+        preview: './cv_en.pdf',
+        downloadUrl: './Jian_Zhang_CV_EN.pdf',
+        downloadName: 'Jian_Zhang_CV_EN.pdf',
+        rawLabel: 'Direct PDF ↗',
+        dlLabel: 'Download PDF'
+      }
+    };
+
+    function setLang(lang) {
+      const target = lang === 'en' ? 'en' : 'zh';
+      const cfg = CONFIG[target];
+      document.getElementById('btn-zh').classList.toggle('active', target === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', target === 'en');
+      document.getElementById('pdf-frame').src = cfg.preview;
+      const rawLink = document.getElementById('raw-link');
+      rawLink.href = cfg.preview;
+      rawLink.textContent = cfg.rawLabel;
+      const dlLink = document.getElementById('dl-link');
+      dlLink.href = cfg.downloadUrl;
+      dlLink.setAttribute('download', cfg.downloadName);
+      dlLink.textContent = cfg.dlLabel;
+      if (window.location.hash !== '#' + target) {
+        history.replaceState(null, '', '#' + target);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (hash === 'en' || hash === 'zh') {
+        setLang(hash);
+      }
+    });
+  </script>
+</body>
+</html>

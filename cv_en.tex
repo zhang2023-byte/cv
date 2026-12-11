@@ -1,0 +1,111 @@
+\documentclass[10pt]{article}
+\usepackage{cvstyle}
+
+\hypersetup{
+  pdftitle={Jian Zhang - Curriculum Vitae},
+  pdfauthor={Jian Zhang}
+}
+
+\begin{document}
+\linespread{1.00}\selectfont
+
+\cvheader
+  {Jian Zhang}
+  {Ph.D. Candidate in Astrophysics $\cdot$ School of Astronomy and Space Science, University of Chinese Academy of Sciences}
+  {%
+    \faMapMarker*\ Beijing, China%
+    \cvsep
+    \href{mailto:zhangjian191@mails.ucas.ac.cn}{\faEnvelope\ zhangjian191@mails.ucas.ac.cn}%
+    \cvsep
+    \href{https://orcid.org/0009-0004-5523-7395}{\faOrcid\ 0009-0004-5523-7395}%
+    \cvsep
+    \href{https://github.com/zhang2023-byte/stella-hvs}{\faGithub\ github.com/zhang2023-byte/stella-hvs}%
+  }
+
+% ==================== RESEARCH PROFILE ====================
+\section*{Research Profile}
+{\small
+Ph.D. candidate in Astrophysics (expected 2028) working on \textbf{Galactic dynamics}, \textbf{sky-survey astrophysics}, and \textbf{AI / Agent for Science}. First author in \textit{ApJ} and \textit{A\&A}, second author in \textit{Nature Machine Intelligence} (under review, with Westlake Univ.\ \& AMSS CAS), and creator of the \textbf{Stella} agentic catalog infrastructure:
+\begin{itemize}[topsep=0.18em,itemsep=0.1em]
+  \item \textbf{\textcolor{PrimaryNavy}{Neural \& Generative Inversion}} — Neural stripping-time inference (\textit{ApJ}) and Bi-CFM inverse modeling for chaotic systems.
+  \item \textbf{\textcolor{PrimaryNavy}{Multi-Survey High-Velocity Stars}} — Joint Gaia, DESI, and LAMOST orbital modeling and dynamical origin verification (\textit{A\&A}).
+  \item \textbf{\textcolor{PrimaryNavy}{Agentic Science Infrastructure}} — Autonomous LLM literature monitoring, tool-calling extraction, and human-gated curation (\textit{Stella}).
+\end{itemize}
+}
+
+% ==================== EDUCATION ====================
+\section*{Education}
+\cvedu
+  {University of Chinese Academy of Sciences (UCAS)}{Beijing, China}
+  {Ph.D. Candidate in Astrophysics, School of Astronomy and Space Science (Direct-Ph.D., Expected 2028)}{2023.09 -- Present}
+\vspace{0.22em}
+\cvedu
+  {University of Chinese Academy of Sciences (UCAS)}{Beijing, China}
+  {B.Sc. in Physics, School of Physical Sciences}{2019.09 -- 2023.06}
+
+% ==================== SELECTED PUBLICATIONS ====================
+\section*{Selected Publications}
+
+\cvpub
+  {Reconstructing the Stripping History of the Sagittarius Stream with Neural Networks}
+  {\textit{The Astrophysical Journal (ApJ)}, 1003, 101 (2026) $\cdot$ \textbf{J. Zhang} (First Author), C. Du}
+  {Developed a neural-network framework with simulation-to-observation domain transfer to infer stellar stripping times of the Sagittarius tidal stream directly from 6D phase-space coordinates.}
+  {Highlight}
+  {Measured the metallicity--stripping-time gradient along the stream and delivered the \textbf{first} data-driven stripping-time constraints for multiple associated globular clusters.}
+
+\vspace{0.22em}
+
+\cvpub
+  {Revisiting Candidate High-Velocity Stars Associated with the Sagittarius Dwarf Spheroidal Galaxy}
+  {\textit{Astronomy \& Astrophysics (A\&A)}, 708, A39 (2026) $\cdot$ \textbf{J. Zhang} (First Author), C. Du, M. Deng, H. Liu, Z. Li}
+  {Combined astrometric and spectroscopic datasets from \textbf{Gaia}, \textbf{DESI}, and \textbf{LAMOST} to perform backward orbital integration and test ejection mechanisms for candidate high-velocity stars linked to Sgr dSph.}
+  {Highlight}
+  {Eliminated false associations in prior candidate lists and established stricter kinematic criteria for high-velocity star origin classification.}
+
+\vspace{0.22em}
+
+\cvpub
+  {Solving Inverse Problems of Chaotic Systems with Bidirectional Conditional Flow Matching}
+  {\textit{Nature Machine Intelligence} (Under Review) $\cdot$ \textbf{Second Author} (with Westlake University \& AMSS, CAS)}
+  {Co-developed a Bidirectional Conditional Flow Matching (Bi-CFM) framework for chaotic inverse problems; led the astrophysical formulation, dynamical simulation pipeline, and manuscript section on globular clusters.}
+  {Highlight}
+  {Introduced velocity-dispersion and surface-brightness profiles as physically grounded summary inputs to Bi-CFM for \textbf{million-star} globular clusters, substantially reducing generative training cost.}
+
+% ==================== OPEN-SOURCE & RESEARCH INFRASTRUCTURE ====================
+\section*{Open-Source \& Agentic Infrastructure}
+
+\cvproject
+  {Stella — Agent-for-Science Database \& Infrastructure for Peculiar Stars}
+  {\href{https://github.com/zhang2023-byte/stella-hvs}{\faGithub\ zhang2023-byte/stella-hvs}}
+  {Creator \& Lead Developer}
+{\small
+\begin{itemize}[topsep=0.15em,itemsep=0.12em]
+  \item \textbf{Autonomous Literature-Monitoring Agent}: Designed an LLM + Tool-Calling pipeline that screens new astronomy papers, identifies high-velocity star samples, and ingests structured parameters—replacing a manual workflow stalled for years.
+  \item \textbf{Production Agent Engineering}: Built the system from scratch with \textbf{automated evaluation suites and human-in-the-loop review gates}, covering tool orchestration, memory, context management, and safety; spearheaded lab AI-for-Science adoption.
+\end{itemize}
+}
+\begin{cvhighlight}[PrimaryNavy]
+  \small \textbf{\textcolor{PrimaryNavy}{Impact}}\hspace{0.45em}Curated \textbf{$\sim$500} high-velocity stars published since 2018, \textbf{doubling} the size of the largest existing catalog in the field.
+\end{cvhighlight}
+
+% ==================== TECHNICAL SKILLS ====================
+\section*{AI Engineering \& Technical Skills}
+{\small
+\begin{itemize}[topsep=0.15em,itemsep=0.14em]
+  \item \textbf{AI Engineering \& Scientific ML}: Disciplined LLM-assisted engineering methodology (\textit{task decomposition, complexity control, comprehension retention, test guardrails}) applied across \textit{Stella} and collaborative research platforms; experienced in neural regression, sim-to-obs transfer (\textit{ApJ}), and flow-matching generative models.
+  \item \textbf{Agentic \& Deep Learning Foundations}: Implemented agent frameworks from scratch covering \textbf{ReAct}, \textbf{Plan-and-Solve}, and \textbf{Reflection} architectures (\textit{Dive into Deep Learning / d2l.ai}, Datawhale \textit{Hello-Agents}).
+  \item \textbf{Stack \& Sky Surveys}: Python $\cdot$ PyTorch $\cdot$ LLM Agents (OpenAI SDK, Tool Calling, MCP, RAG) $\cdot$ Astropy $\cdot$ Git $\cdot$ Linux $\cdot$ \LaTeX; large-scale survey data processing across \textbf{Gaia}, \textbf{LAMOST}, \textbf{DESI}, and \textbf{SDSS/APOGEE}.
+\end{itemize}
+}
+
+% ==================== HONORS & COMMUNITY ====================
+\section*{Honors, Awards \& Academic Service}
+{\small
+\begin{itemize}[topsep=0.15em,itemsep=0.12em]
+  \item \textbf{Finalist, Penguin Popular Science Video Competition} (\textit{Team Lead}) \hfill {\color{TextMuted}2025}
+  \item \textbf{Merit Student} \& \textbf{Outstanding Youth League Member}, University of Chinese Academy of Sciences \hfill {\color{TextMuted}UCAS}
+  \item \textbf{Core Organizer, Tashan Cross-Disciplinary Innovation Association} — Organized interdisciplinary salons and delivered tutorials on AI-assisted scientific research and agent engineering.
+\end{itemize}
+}
+
+\end{document}

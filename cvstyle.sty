@@ -1,0 +1,124 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvstyle}[2026/12/11 Clean Academic & AI4Science CV Style]
+
+% Page geometry - balanced single-page A4 layout
+\RequirePackage[
+  a4paper,
+  top=1.12cm,
+  bottom=1.10cm,
+  left=1.55cm,
+  right=1.55cm
+]{geometry}
+
+\RequirePackage{fontspec}
+\RequirePackage{libertinus}
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{fontawesome5}
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage{hyperref}
+
+% Color Palette (inspired by osgood_cv.pdf)
+\definecolor{PrimaryNavy}{HTML}{1B365D}
+\definecolor{AccentTeal}{HTML}{0F766E}
+\definecolor{AccentBlue}{HTML}{1E4E8C}
+\definecolor{TextDark}{HTML}{1F2937}
+\definecolor{TextMuted}{HTML}{4B5563}
+\definecolor{HighlightBg}{HTML}{F8FAFC}
+
+\color{TextDark}
+
+% Hyperlinks
+\hypersetup{
+  colorlinks=true,
+  urlcolor=AccentBlue,
+  linkcolor=PrimaryNavy,
+  citecolor=AccentBlue,
+  pdfborder={0 0 0}
+}
+
+% Clean page style (no page number clutter on 1-page CV)
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section formatting with full-width bottom rule cleanly below baseline
+\titleformat{\section}
+  {\normalsize\large\bfseries\color{PrimaryNavy}}
+  {}{0em}{}
+  [\vspace{2.5pt}{\color{PrimaryNavy}\titlerule[0.75pt]}]
+\titlespacing*{\section}{0pt}{0.56em}{0.32em}
+
+% Compact list defaults
+\setlist[itemize]{
+  leftmargin=1.2em,
+  itemsep=0.14em,
+  topsep=0.16em,
+  parsep=0pt,
+  partopsep=0pt,
+  label={\textcolor{PrimaryNavy}{\small\textbullet}}
+}
+
+% Left-bordered highlight / impact callout bar (inspired by osgood_cv.pdf)
+\newtcolorbox{cvhighlight}[1][AccentTeal]{
+  enhanced,
+  breakable,
+  frame hidden,
+  interior hidden,
+  sharp corners,
+  borderline west={2.1pt}{0pt}{#1},
+  left=6pt,
+  right=0pt,
+  top=0.5pt,
+  bottom=0.5pt,
+  before skip=2pt,
+  after skip=1pt
+}
+
+% Header block
+% #1: Name, #2: Affiliation tagline, #3: Contact bar
+\newcommand{\cvheader}[3]{%
+  \begin{center}
+    {\LARGE\bfseries\color{PrimaryNavy} #1}\\[2.5pt]
+    {\small\color{TextDark} #2}\\[2.5pt]
+    {\footnotesize\color{TextMuted} #3}
+  \end{center}
+  \vspace{-0.55em}
+}
+
+% Contact separator pipe
+\newcommand{\cvsep}{\hspace{0.55em}{\color{TextMuted!55}|}\hspace{0.55em}}
+
+% Education / Role 2-line header block
+% #1: Institution / Title, #2: Right text (Location / Date)
+% #3: Degree / Subtitle,  #4: Right subtext (Date / Location)
+\newcommand{\cvedu}[4]{%
+  \noindent
+  {\normalsize\bfseries #1} \hfill {\small\color{TextMuted} #2}\\[-1pt]
+  {\small #3} \hfill {\small\itshape\color{TextMuted} #4}\par
+}
+
+% Publication / Research entry block
+% #1: Title
+% #2: Venue & Authors metadata
+% #3: Description
+% #4: Highlight badge text (e.g. Contribution / 核心贡献)
+% #5: Highlight content
+\newcommand{\cvpub}[5]{%
+  \noindent
+  {\normalsize\bfseries\color{TextDark} #1}\\[1.5pt]
+  {\small\color{TextMuted} #2}\\[2pt]
+  {\small #3}
+  \begin{cvhighlight}[AccentTeal]
+    \small \textbf{\textcolor{AccentTeal}{#4}}\hspace{0.45em}#5
+  \end{cvhighlight}
+}
+
+% Project block header
+% #1: Project Name & Subtitle, #2: Role / Link right side
+\newcommand{\cvproject}[3]{%
+  \noindent
+  {\normalsize\bfseries\color{TextDark} #1} \hfill {\small\color{AccentBlue} #2}\\[-1pt]
+  {\small\color{TextMuted} #3}\par
+}

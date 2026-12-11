@@ -1,0 +1,21 @@
+# Private reference files (never publish other people's CVs or raw drafts)
+ref/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.bbl
+*.blg
+
+# Generated PDFs & local preview bundle (built automatically by GitHub Actions, or build locally with `make`)
+*.pdf
+dist/
+
+# macOS
+.DS_Store
