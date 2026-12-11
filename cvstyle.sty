@@ -1,124 +1,94 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{cvstyle}[2026/12/11 Clean Academic & AI4Science CV Style]
+\ProvidesPackage{cvstyle}[2026/12/11 Minimalist Monochrome Academic CV Style]
 
-% Page geometry - balanced single-page A4 layout
+% Balanced A4 geometry modeled after classic academic CVs
 \RequirePackage[
   a4paper,
-  top=1.12cm,
-  bottom=1.10cm,
-  left=1.55cm,
-  right=1.55cm
+  top=1.25cm,
+  bottom=1.22cm,
+  left=1.70cm,
+  right=1.70cm
 ]{geometry}
 
 \RequirePackage{fontspec}
 \RequirePackage{libertinus}
-\RequirePackage{xcolor}
 \RequirePackage{titlesec}
 \RequirePackage{enumitem}
-\RequirePackage{fontawesome5}
-\RequirePackage[skins,breakable]{tcolorbox}
-\RequirePackage{hyperref}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage[hidelinks]{hyperref}
 
-% Color Palette (inspired by osgood_cv.pdf)
-\definecolor{PrimaryNavy}{HTML}{1B365D}
-\definecolor{AccentTeal}{HTML}{0F766E}
-\definecolor{AccentBlue}{HTML}{1E4E8C}
-\definecolor{TextDark}{HTML}{1F2937}
-\definecolor{TextMuted}{HTML}{4B5563}
-\definecolor{HighlightBg}{HTML}{F8FAFC}
-
-\color{TextDark}
-
-% Hyperlinks
-\hypersetup{
-  colorlinks=true,
-  urlcolor=AccentBlue,
-  linkcolor=PrimaryNavy,
-  citecolor=AccentBlue,
-  pdfborder={0 0 0}
-}
-
-% Clean page style (no page number clutter on 1-page CV)
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-% Section formatting with full-width bottom rule cleanly below baseline
+% Classic monochrome section headers with solid horizontal rule underneath
 \titleformat{\section}
-  {\normalsize\large\bfseries\color{PrimaryNavy}}
+  {\large\bfseries}
   {}{0em}{}
-  [\vspace{2.5pt}{\color{PrimaryNavy}\titlerule[0.75pt]}]
-\titlespacing*{\section}{0pt}{0.56em}{0.32em}
+  [\vspace{2.5pt}{\titlerule[1.1pt]}]
+\titlespacing*{\section}{0pt}{0.70em}{0.36em}
 
-% Compact list defaults
+% Clean compact bullet list
 \setlist[itemize]{
-  leftmargin=1.2em,
-  itemsep=0.14em,
+  leftmargin=1.15em,
+  itemsep=0.15em,
   topsep=0.16em,
   parsep=0pt,
   partopsep=0pt,
-  label={\textcolor{PrimaryNavy}{\small\textbullet}}
+  label={\small\textbullet}
 }
 
-% Left-bordered highlight / impact callout bar (inspired by osgood_cv.pdf)
-\newtcolorbox{cvhighlight}[1][AccentTeal]{
-  enhanced,
-  breakable,
-  frame hidden,
-  interior hidden,
-  sharp corners,
-  borderline west={2.1pt}{0pt}{#1},
-  left=6pt,
-  right=0pt,
-  top=0.5pt,
-  bottom=0.5pt,
-  before skip=2pt,
-  after skip=1pt
-}
-
-% Header block
-% #1: Name, #2: Affiliation tagline, #3: Contact bar
-\newcommand{\cvheader}[3]{%
+% Centered minimalist header (no icons, no color clutter)
+% #1: Name, #2: Contact line
+\newcommand{\cvheader}[2]{%
   \begin{center}
-    {\LARGE\bfseries\color{PrimaryNavy} #1}\\[2.5pt]
-    {\small\color{TextDark} #2}\\[2.5pt]
-    {\footnotesize\color{TextMuted} #3}
+    {\LARGE\bfseries #1}\\[4pt]
+    {\small #2}
   \end{center}
-  \vspace{-0.55em}
+  \vspace{-0.35em}
 }
 
-% Contact separator pipe
-\newcommand{\cvsep}{\hspace{0.55em}{\color{TextMuted!55}|}\hspace{0.55em}}
+% Separator pipe
+\newcommand{\cvsep}{\hspace{0.6em}|\hspace{0.6em}}
 
-% Education / Role 2-line header block
-% #1: Institution / Title, #2: Right text (Location / Date)
-% #3: Degree / Subtitle,  #4: Right subtext (Date / Location)
-\newcommand{\cvedu}[4]{%
+% Education item (2 lines, right-aligned year)
+% #1: University & School, #2: Degree & Major, #3: Years
+\newcommand{\cvedu}[3]{%
   \noindent
-  {\normalsize\bfseries #1} \hfill {\small\color{TextMuted} #2}\\[-1pt]
-  {\small #3} \hfill {\small\itshape\color{TextMuted} #4}\par
+  {\normalsize\bfseries #1}\\[1pt]
+  {\small #2 \hfill #3}\par
 }
 
-% Publication / Research entry block
-% #1: Title
-% #2: Venue & Authors metadata
-% #3: Description
-% #4: Highlight badge text (e.g. Contribution / 核心贡献)
-% #5: Highlight content
-\newcommand{\cvpub}[5]{%
+% Publication item WITH 1-sentence summary bullet
+% #1: Authors & Journal/Venue, #2: Year/Status, #3: Title, #4: 1-sentence factual bullet
+\newcommand{\cvpub}[4]{%
   \noindent
-  {\normalsize\bfseries\color{TextDark} #1}\\[1.5pt]
-  {\small\color{TextMuted} #2}\\[2pt]
-  {\small #3}
-  \begin{cvhighlight}[AccentTeal]
-    \small \textbf{\textcolor{AccentTeal}{#4}}\hspace{0.45em}#5
-  \end{cvhighlight}
+  {\small #1 \hfill #2}\\[1pt]
+  {\small\itshape #3}
+  \begin{itemize}[topsep=0.12em,itemsep=0pt]
+    \item {\small #4}
+  \end{itemize}
 }
 
-% Project block header
-% #1: Project Name & Subtitle, #2: Role / Link right side
-\newcommand{\cvproject}[3]{%
+% Publication item WITHOUT summary bullet (for in-prep / concise items)
+% #1: Authors & Status/Venue, #2: Status/Year, #3: Title
+\newcommand{\cvpubshort}[3]{%
   \noindent
-  {\normalsize\bfseries\color{TextDark} #1} \hfill {\small\color{AccentBlue} #2}\\[-1pt]
-  {\small\color{TextMuted} #3}\par
+  {\small #1 \hfill #2}\\[1pt]
+  {\small\itshape #3}\par
+}
+
+% Open-source project item (1 header line + 1 concise description line)
+% #1: Project Name, #2: URL display & target, #3: 1-sentence factual description
+\newcommand{\cvrepo}[3]{%
+  \noindent
+  {\small\bfseries #1}\hspace{0.5em}|\hspace{0.5em}{\small #2}\\[1pt]
+  {\small #3}\par
+}
+
+% Single-line row with right-aligned date (for talks / service)
+\newcommand{\cvline}[2]{%
+  \noindent
+  {\small #1 \hfill #2}\par
 }
