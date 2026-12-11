@@ -22,22 +22,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install XeLaTeX & CJK fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            texlive-xetex \
-            texlive-lang-chinese \
-            texlive-fonts-extra \
-            texlive-latex-extra \
-            texlive-science \
-            fonts-libertinus \
-            fonts-noto-cjk \
-            fontconfig
-          fc-cache -fv
+      - name: Compile bilingual CV PDFs with XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            cv_zh.tex
+            cv_en.tex
+          latexmk_use_xelatex: true
 
-      - name: Compile bilingual CV PDFs & assemble Pages bundle
-        run: make -B site
+      - name: Assemble GitHub Pages bundle
+        run: |
+          mkdir -p dist
+          cp -f site/index.html dist/index.html
+          cp -f cv_zh.pdf dist/cv_zh.pdf
+          cp -f cv_en.pdf dist/cv_en.pdf
+          cp -f cv_zh.pdf dist/Jian_Zhang_CV_ZH.pdf
+          cp -f cv_en.pdf dist/Jian_Zhang_CV_EN.pdf
 
       - name: Upload compiled PDFs as workflow artifact
         uses: actions/upload-artifact@v4
